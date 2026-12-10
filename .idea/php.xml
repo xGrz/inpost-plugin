@@ -138,6 +138,7 @@
       <path value="$PROJECT_DIR$/vendor/larastan/larastan" />
       <path value="$PROJECT_DIR$/vendor/iamcal/sql-parser" />
       <path value="$PROJECT_DIR$/vendor/symfony/polyfill-time" />
+      <path value="$PROJECT_DIR$/vendor/webmozart/assert" />
     </include_path>
   </component>
   <component name="PhpStan">

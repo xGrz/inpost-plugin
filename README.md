@@ -1,5 +1,5 @@
 # Laravel InPost plugin (ShipX v1)
-Requirements: Laravel 11+, PHP 8.2+, queue, cache, database
+Requirements: Laravel 12+, PHP 8.2+, queue, cache, database
 
 ## Installation
 
