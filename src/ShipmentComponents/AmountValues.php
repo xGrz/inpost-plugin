@@ -35,7 +35,7 @@ abstract class AmountValues
             if (! is_numeric($amount)) throw new ShipXException('Invalid amount value: [' . $baseAmount . '] format.');
             $amount = (float)$amount;
         }
-        $this->amount = Str::of($amount * 100)->toInteger();
+        $this->amount = Str::of((string) ($amount * 100))->toInteger();
         $this->currency = $currency;
         return $this;
     }

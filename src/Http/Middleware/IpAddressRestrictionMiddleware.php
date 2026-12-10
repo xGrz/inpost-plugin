@@ -24,13 +24,19 @@ class IpAddressRestrictionMiddleware
     }
 
 
-    private function ipInSubnet(string $ip, string $subnet): bool
+    private function ipInSubnet(?string $ip, string $subnet): bool
     {
-        [$subnetIp, $mask] = explode('/', $subnet);
+        $parts = explode('/', $subnet);
+        if (count($parts) !== 2 || ! ctype_digit($parts[1]) || (int) $parts[1] > 32 || $ip === null) {
+            return false;
+        }
 
         $ipLong = ip2long($ip);
-        $subnetLong = ip2long($subnetIp);
-        $mask = ~((1 << (32 - $mask)) - 1);
+        $subnetLong = ip2long($parts[0]);
+        if ($ipLong === false || $subnetLong === false) {
+            return false;
+        }
+        $mask = ~((1 << (32 - (int) $parts[1])) - 1);
 
         return ($ipLong & $mask) === ($subnetLong & $mask);
     }

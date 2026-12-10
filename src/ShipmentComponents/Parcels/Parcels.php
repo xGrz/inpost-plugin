@@ -7,6 +7,7 @@ use Illuminate\Support\Str;
 use Xgrz\InPost\Enums\InPostParcelLocker;
 use Xgrz\InPost\Interfaces\PayloadInterface;
 
+/** @phpstan-consistent-constructor */
 class Parcels implements PayloadInterface
 {
     private Collection $items;

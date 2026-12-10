@@ -15,7 +15,6 @@ use Xgrz\InPost\ApiRequests\Tracking;
 use Xgrz\InPost\DTOs\Point;
 use Xgrz\InPost\Enums\InPostParcelLocker;
 use Xgrz\InPost\Exceptions\ShipXShipmentNotFoundException;
-use Xgrz\InPost\Services\PointSearchService;
 
 class InPost
 {
@@ -115,11 +114,6 @@ class InPost
     {
         $point = (new Points())->get(['name' => $pointId, 'fields' => ['name', 'display_name', 'type', 'status', 'address', 'location_247']]);
         return $point ? new Point($point) : NULL;
-    }
-
-    public static function pointSearch(?string $query): Collection
-    {
-        return PointSearchService::make($query);
     }
 
     public static function pointInfo(?string $pointId): ?array

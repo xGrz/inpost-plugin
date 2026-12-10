@@ -2,6 +2,7 @@
 
 namespace Xgrz\InPost\Exceptions;
 
+/** @phpstan-consistent-constructor */
 class ShipXShipmentNotFoundException extends ShipXException
 {
 

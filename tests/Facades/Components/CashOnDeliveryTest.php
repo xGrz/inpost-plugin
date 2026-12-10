@@ -42,8 +42,6 @@ class CashOnDeliveryTest extends InPostTestCase
         $cod = new CashOnDelivery();
         $cod->set(12.45, 'USD');
 
-        $this->assertIsArray($cod->toArray());
-
         $this->assertArrayHasKey('cod', $cod->toArray());
         $this->assertEquals(12.45, $cod->toArray()['cod']);
 
@@ -54,7 +52,6 @@ class CashOnDeliveryTest extends InPostTestCase
     public function test_cod_return_array_with_null_values_on_empty()
     {
         $cod = new CashOnDelivery();
-        $this->assertIsArray($cod->toArray());
         $this->assertArrayHasKey('cod', $cod->toArray());
         $this->assertArrayHasKey('cod_currency', $cod->toArray());
         $this->assertNull($cod->toArray()['cod']);

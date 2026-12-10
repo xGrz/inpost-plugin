@@ -3,7 +3,7 @@
 namespace Xgrz\InPost\Tests\Casts;
 
 use Xgrz\InPost\Casts\PostCodeCast;
-use Xgrz\InPost\Models\InPostPoint;
+use Xgrz\InPost\Models\InPostShipmentNumber;
 use Xgrz\InPost\Tests\InPostTestCase;
 
 class PostCodeCastTest extends InPostTestCase
@@ -12,7 +12,7 @@ class PostCodeCastTest extends InPostTestCase
     public function test_can_cast_postal_code_to_database_format()
     {
         $cast = new PostCodeCast();
-        $model = new InPostPoint();
+        $model = new InPostShipmentNumber();
 
         $this->assertEquals(
             '12345',
@@ -34,7 +34,7 @@ class PostCodeCastTest extends InPostTestCase
     {
         $this->expectException(\Xgrz\InPost\Exceptions\ShipXInvalidPostCodeException::class);
         $cast = new PostCodeCast();
-        $model = new InPostPoint();
+        $model = new InPostShipmentNumber();
 
         $cast->set($model, 'post_code', 'A2-345', []);
     }
@@ -42,7 +42,7 @@ class PostCodeCastTest extends InPostTestCase
     public function test_can_cast_postal_code_to_display_format()
     {
         $cast = new PostCodeCast();
-        $model = new InPostPoint();
+        $model = new InPostShipmentNumber();
 
         $this->assertEquals(
             '12-345',
@@ -58,19 +58,17 @@ class PostCodeCastTest extends InPostTestCase
     public function test_can_cast_empty_post_code()
     {
         $cast = new PostCodeCast();
-        $model = new InPostPoint();
+        $model = new InPostShipmentNumber();
 
         $this->assertEquals(
             '',
-            $cast->set($model, 'test', null, [])
+            $cast->set($model, 'test', NULL, [])
         );
 
         $this->assertEquals(
-            null,
-            $cast->set($model, 'test', null, [])
+            NULL,
+            $cast->set($model, 'test', NULL, [])
         );
-
-
     }
 
 }

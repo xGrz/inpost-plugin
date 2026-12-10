@@ -24,7 +24,6 @@ class CustomParcelTest extends InPostTestCase
     {
         $parcel = (InPostParcel::make(38, 64, 8, 25, 2, true))->payload();
 
-        $this->assertIsArray($parcel);
         $this->assertIsArray($parcel['dimensions']);
         $this->assertEquals(380, $parcel['dimensions']['width']);
         $this->assertEquals(640, $parcel['dimensions']['height']);

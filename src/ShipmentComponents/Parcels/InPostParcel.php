@@ -4,6 +4,7 @@ namespace Xgrz\InPost\ShipmentComponents\Parcels;
 
 use Xgrz\InPost\Interfaces\ParcelInterface;
 
+/** @phpstan-consistent-constructor */
 class InPostParcel implements ParcelInterface
 {
 

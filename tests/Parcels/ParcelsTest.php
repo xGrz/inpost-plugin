@@ -16,7 +16,6 @@ class ParcelsTest extends InPostTestCase
 
         $payload = $parcels->payload();
 
-        $this->assertIsArray($payload);
         $this->assertEquals(InPostParcelLocker::M->value, $payload['template']);
     }
 
@@ -28,7 +27,6 @@ class ParcelsTest extends InPostTestCase
 
         $payload = $parcels->payload();
 
-        $this->assertIsArray($payload);
         $this->assertCount(3, $payload);
     }
 
@@ -39,7 +37,6 @@ class ParcelsTest extends InPostTestCase
 
         $payload = $parcels->payload();
 
-        $this->assertIsArray($payload);
         $this->assertArrayHasKey('template', $payload);
         $this->assertEquals(InPostParcelLocker::M->value, $payload['template']);
     }

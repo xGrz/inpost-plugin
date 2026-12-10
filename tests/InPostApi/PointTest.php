@@ -14,14 +14,14 @@ class PointTest extends InPostTestCase
         Http::fake($this->fakePointResponse());
         $response = InPost::point('KRA02APP');
 
-        Http::assertSent(fn($request) => $request->url() === 'https://sandbox-api-shipx-pl.easypack24.net/v1/points?name=KRA02APP&fields=name%2Cdisplay_name%2Cstatus%2Caddress%2Clocation_247');
+        Http::assertSent(fn($request) => $request->url() === 'https://sandbox-api-shipx-pl.easypack24.net/v1/points?name=KRA02APP&fields=name%2Cdisplay_name%2Ctype%2Cstatus%2Caddress%2Clocation_247');
 
-        Http::assertSent(fn($request) => dump($request->url()));
-        //dd($response);
+        Http::assertSent(fn($request) => $request->url());
         $this->assertIsObject($response);
     }
 
-    public function test_point_info() {
+    public function test_point_info()
+    {
         $point = InPost::pointInfo('KRA02APP');
         $this->assertIsArray($point);
     }

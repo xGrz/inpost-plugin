@@ -5,6 +5,7 @@ namespace Xgrz\InPost\ShipmentComponents\Services;
 use Xgrz\InPost\Exceptions\ShipXException;
 use Xgrz\InPost\Facades\InPost;
 
+/** @phpstan-consistent-constructor */
 class ShipmentService
 {
     protected array $customAttributes = [];

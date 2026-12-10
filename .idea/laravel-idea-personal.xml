@@ -9,6 +9,7 @@
     <option name="generationStringOptionValues">
       <map>
         <entry key="createController.singleAction" value="1" />
+        <entry key="createDatabaseMigration.create" value="" />
         <entry key="createObserver.method_created" value="" />
         <entry key="createObserver.method_creating" value="1" />
         <entry key="createObserver.method_deleted" value="" />

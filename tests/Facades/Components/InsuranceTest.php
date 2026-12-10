@@ -41,7 +41,6 @@ class InsuranceTest extends InPostTestCase
         $insurance = new Insurance();
         $insurance->set(12.45, 'USD');
 
-        $this->assertIsArray($insurance->toArray());
         $this->assertArrayHasKey('insurance', $insurance->toArray());
         $this->assertArrayHasKey('insurance_currency', $insurance->toArray());
         $this->assertEquals(12.45, $insurance->toArray()['insurance']);
@@ -51,7 +50,6 @@ class InsuranceTest extends InPostTestCase
     public function test_insurance_return_array_with_null_values_on_empty()
     {
         $insurance = new Insurance();
-        $this->assertIsArray($insurance->toArray());
         $this->assertArrayHasKey('insurance', $insurance->toArray());
         $this->assertArrayHasKey('insurance_currency', $insurance->toArray());
         $this->assertNull($insurance->toArray()['insurance']);

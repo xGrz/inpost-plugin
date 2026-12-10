@@ -26,7 +26,7 @@ class ShipXWebhookController
 
     private static function unknownEvent(WebhookRequest $request)
     {
-        Log::emergency('Unknown inpost-webhook event: ' . $request->get('event') ?? 'null', $request->webhookPayload());
+        Log::emergency('Unknown inpost-webhook event: ' . $request->input('event', 'unknown'), $request->webhookPayload());
         return response('Unknown event', 400);
     }
 
@@ -52,6 +52,7 @@ class ShipXWebhookController
 
     private static function statusChanged(array $webhookPayload)
     {
+        /** @var InPostShipmentNumber|null $shipment */
         $shipment = InPostShipmentNumber::find($webhookPayload['shipment_id']);
         if (! $shipment) {
             return response('Not found', 404);

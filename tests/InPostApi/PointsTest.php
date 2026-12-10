@@ -4,12 +4,7 @@ namespace Xgrz\InPost\Tests\InPostApi;
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Http;
-use Queue;
-use Xgrz\InPost\Actions\SynchronizePointsAction;
-use Xgrz\InPost\Enums\PointStatus;
 use Xgrz\InPost\Facades\InPost;
-use Xgrz\InPost\Jobs\SynchronizePointsJob;
-use Xgrz\InPost\Models\InPostPoint;
 use Xgrz\InPost\Tests\InPostTestCase;
 
 class PointsTest extends InPostTestCase
@@ -45,51 +40,4 @@ class PointsTest extends InPostTestCase
         Http::assertSent(fn($request) => urldecode($request->url()) === 'https://sandbox-api-shipx-pl.easypack24.net/v1/points?name=WAW365,WAW366');
     }
 
-    public function test_can_synchronize_process_dispatch_update_jobs()
-    {
-        Queue::fake();
-        Http::fake($this->fakePointsResponse());
-
-        SynchronizePointsAction::make()->dispatchJobs();
-
-        Queue::assertPushed(SynchronizePointsJob::class);
-    }
-
-    public function test_update_job()
-    {
-        Http::fake($this->fakePointsResponse());
-        SynchronizePointsAction::make()->dispatchJobs();
-
-        $point = InPostPoint::name('BDA012')->first();
-
-        $this->assertDatabaseCount('inpost_points', 3);
-        $this->assertDatabaseHas('inpost_points', ['name' => 'ADA01M']);
-        $this->assertDatabaseHas('inpost_points', ['name' => 'BDA012']);
-        $this->assertDatabaseHas('inpost_points', ['name' => 'CDA012']);
-
-        $this->assertNotNull($point);
-        $this->assertNotEmpty($point->image_url);
-        $this->assertNotEmpty($point->name);
-        $this->assertNotEmpty($point->status);
-        $this->assertInstanceOf(PointStatus::class, $point->status);
-        $this->assertNotEmpty($point->latitude);
-        $this->assertNotEmpty($point->longitude);
-        $this->assertNotEmpty($point->location_type);
-        $this->assertNotEmpty($point->location_description);
-        $this->assertNotEmpty($point->street);
-        $this->assertNotEmpty($point->city);
-        $this->assertNotEmpty($point->post_code);
-        $this->assertSame('21-412', $point->post_code);
-        $this->assertNotEmpty($point->payment_available);
-        $this->assertIsBool($point->payment_available);
-        $this->assertNotEmpty($point->payment_point_description);
-        $this->assertNotEmpty($point->payment_type);
-        $this->assertNotEmpty($point->functions);
-        $this->assertIsArray($point->functions);
-        $this->assertNotEmpty($point->location_247);
-        $this->assertIsBool($point->location_247);
-        $this->assertNotNull($point->partner_id);
-
-        $this->assertNotEmpty($point->physical_type_mapped);
-    }
 }

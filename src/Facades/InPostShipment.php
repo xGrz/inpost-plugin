@@ -15,6 +15,7 @@ use Xgrz\InPost\ShipmentComponents\Parcels\InPostParcel;
 use Xgrz\InPost\ShipmentComponents\Parcels\Parcels;
 use Xgrz\InPost\ShipmentComponents\Services\ShipmentService;
 
+/** @phpstan-consistent-constructor */
 class InPostShipment
 {
     public readonly Sender $sender; // if not provided, will be set default InPost data

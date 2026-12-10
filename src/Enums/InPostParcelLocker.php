@@ -35,7 +35,7 @@ enum InPostParcelLocker: string implements ParcelInterface
         return true;
     }
 
-    public function getMaxWeight(): int|float
+    public function getMaxWeight(): int
     {
         return 25;
     }

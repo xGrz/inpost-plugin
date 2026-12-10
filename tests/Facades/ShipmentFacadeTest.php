@@ -22,7 +22,7 @@ class ShipmentFacadeTest extends InPostTestCase
             'https://sandbox-api-shipx-pl.easypack24.net/v1/services' => $this->fromFile('ServicesResponse.json'),
             'https://sandbox-api-shipx-pl.easypack24.net/v1/organizations/*' => $this->fromFile('CostCentersListResponse.json'),
         ]);
-        $this->costsCenter = InPost::costCenters()->get()[1];
+        $this->costCenter = InPost::costCenters()->get()[1];
     }
 
     public function testCanAssignReceiverForParcelLockerWithEmailAndPhoneOnly()
@@ -30,8 +30,6 @@ class ShipmentFacadeTest extends InPostTestCase
         $s = new InPostShipment();
         $s->receiver->email = 'inpost@example.com';
         $s->receiver->phone = '600 123 456';
-
-        $this->assertIsArray($s->payload());
 
         $this->assertArrayHasKey('email', $s->payload()['receiver']);
         $this->assertSame('inpost@example.com', $s->payload()['receiver']['email']);
@@ -177,7 +175,7 @@ class ShipmentFacadeTest extends InPostTestCase
     public function testAssignCostCenter()
     {
         $s = new InPostShipment();
-        $s->costCenter($this->costsCenter['name']);
+        $s->costCenter($this->costCenter['name']);
 
         $this->assertSame('Second', $s->payload()['mpk']);
     }
@@ -250,13 +248,12 @@ class ShipmentFacadeTest extends InPostTestCase
 
         $s->reference('Order #5000');
         $s->comment('This is a test shipment');
-        $s->costCenter($this->costsCenter['name']);
+        $s->costCenter($this->costCenter['name']);
         $s->setReturn();
         $s->onlyChoiceOfOffer();
 
         $arr = $s->toArray();
 
-        $this->assertIsArray($arr);
 //        $this->assertEquals($senderData + ['country_code' => 'PL'], $arr['sender']);
 //        $this->assertEquals($receiverData + ['country_code' => 'PL'], $arr['receiver']);
 

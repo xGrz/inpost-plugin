@@ -19,6 +19,7 @@ use Xgrz\InPost\Interfaces\PayloadInterface;
  * @property ?string $country_code    Country code (default = PL)
  * @property ?string $email           Email
  * @property ?string $phone           Phone
+ * @phpstan-consistent-constructor
  */
 abstract class BaseAddress implements PayloadInterface
 {
@@ -37,6 +38,10 @@ abstract class BaseAddress implements PayloadInterface
         'building_number' => NULL,
         'country_code' => NULL,
     ];
+
+    public function __construct()
+    {
+    }
 
     public static function make(): static
     {

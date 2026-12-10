@@ -5,7 +5,6 @@ namespace Xgrz\InPost;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
 use Xgrz\InPost\Console\Commands\ConfigCommand;
-use Xgrz\InPost\Console\Commands\PointsCommand;
 use Xgrz\InPost\Console\Commands\PublishConfigCommand;
 use Xgrz\InPost\Console\Commands\PublishMigrationsCommand;
 use Xgrz\InPost\Http\Middleware\IpAddressRestrictionMiddleware;
@@ -25,7 +24,6 @@ class InPostServiceProvider extends ServiceProvider
             PublishConfigCommand::class,
             PublishMigrationsCommand::class,
             ConfigCommand::class,
-            PointsCommand::class,
         ]);
 
         $this->publishes(
