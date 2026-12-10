@@ -22,6 +22,15 @@ class Tracking extends BaseShipXCall
             ShipXShipmentNotFoundException::fromResponse($response);
         }
 
+        $response['tracking'] = collect($response['tracking_details'])
+            ->map(fn($event) => [
+                'datetime' => $event['datetime'],
+                'status' => $event['status'],
+                'status_pl' => __('inpost:' . $event['status']),
+                'code' => $event['origin_status'],
+            ])
+            ->toArray();
+
         return $response;
     }
 }
