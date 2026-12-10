@@ -3,6 +3,7 @@
 namespace Xgrz\InPost\ApiRequests;
 
 use Illuminate\Http\Client\ConnectionException;
+use Illuminate\Support\Carbon;
 use Xgrz\InPost\Exceptions\ShipXShipmentNotFoundException;
 
 class Tracking extends BaseShipXCall
@@ -24,7 +25,7 @@ class Tracking extends BaseShipXCall
 
         $response['tracking'] = collect($response['tracking_details'])
             ->map(fn($event) => [
-                'datetime' => $event['datetime'],
+                'datetime' => Carbon::parse($event['datetime']),
                 'status' => $event['status'],
                 'status_pl' => __('inpost::status.' . $event['status']),
                 'code' => $event['origin_status'],
