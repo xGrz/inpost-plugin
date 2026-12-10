@@ -3,6 +3,7 @@
 namespace Xgrz\InPost\Http\Controllers;
 
 use Illuminate\Support\Facades\Log;
+use Xgrz\InPost\Actions\RegisterTrackingEventAction;
 use Xgrz\InPost\Events\InPostShipmentStatusChangedEvent;
 use Xgrz\InPost\Http\Requests\WebhookRequest;
 use Xgrz\InPost\Models\InPostShipmentNumber;
@@ -46,6 +47,7 @@ class ShipXWebhookController
         ]);
 
         InPostShipmentStatusChangedEvent::dispatch($shipment);
+        RegisterTrackingEventAction::make($webhookPayload['tracking_number'], 'confirmed');
 
         return response('', 200);
     }
@@ -69,6 +71,8 @@ class ShipXWebhookController
         $shipment->save();
 
         InPostShipmentStatusChangedEvent::dispatch($shipment);
+        RegisterTrackingEventAction::make($webhookPayload['tracking_number'], $webhookPayload['status']);
+
 
         return response('', 200);
     }

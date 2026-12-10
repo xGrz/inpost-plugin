@@ -42,4 +42,5 @@ class TrackingTest extends InPostTestCase
         Http::fake($this->fakeTrackingErrorResponse());
         InPost::trackingInfo('123456789');
     }
+
 }

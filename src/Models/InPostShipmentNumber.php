@@ -3,9 +3,10 @@
 namespace Xgrz\InPost\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
- * @property string $inpost_ident
+ * @property string  $inpost_ident
  * @property ?string $tracking_number
  * @property ?string $return_tracking_number
  * @property ?string $status
@@ -13,7 +14,16 @@ use Illuminate\Database\Eloquent\Model;
 class InPostShipmentNumber extends Model
 {
     protected $primaryKey = 'inpost_ident';
-    protected $keyType = 'string';
+    public $incrementing = false;
     protected $table = 'inpost_shipment_numbers';
     protected $guarded = [];
+
+    public function tracking(): HasMany
+    {
+        return $this->hasMany(
+            InpostTrackingEvent::class,
+            'tracking_number',
+            'tracking_number'
+        );
+    }
 }
