@@ -29,8 +29,9 @@ class TrackingTest extends InPostTestCase
 
         Http::assertSent(fn($request) => $request->url() === 'https://sandbox-api-shipx-pl.easypack24.net/v1/tracking/123456789');
         $this->assertIsArray($events);
-        $this->assertArrayHasKey('origin_status', $events[0]);
+        $this->assertArrayHasKey('code', $events[0]);
         $this->assertArrayHasKey('status', $events[0]);
+        $this->assertArrayHasKey('status_pl', $events[0]);
         $this->assertArrayHasKey('datetime', $events[0]);
     }
 
