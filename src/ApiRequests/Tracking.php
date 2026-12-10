@@ -26,7 +26,7 @@ class Tracking extends BaseShipXCall
             ->map(fn($event) => [
                 'datetime' => $event['datetime'],
                 'status' => $event['status'],
-                'status_pl' => __('inpost::' . $event['status']),
+                'status_pl' => __('inpost::status.' . $event['status']),
                 'code' => $event['origin_status'],
             ])
             ->toArray();
