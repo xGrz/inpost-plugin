@@ -97,7 +97,7 @@ class InPost
      */
     public static function trackingEvents(string $trackingNumber)
     {
-        return (new Tracking)->get($trackingNumber)['tracking_details'] ?? [];
+        return (new Tracking)->get($trackingNumber)['tracking'] ?? [];
     }
 
     public static function sendingMethods()
