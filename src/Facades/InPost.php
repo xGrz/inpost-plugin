@@ -4,7 +4,10 @@ namespace Xgrz\InPost\Facades;
 
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Support\Collection;
+use Xgrz\InPost\Actions\RebuildShipmentTrackingEventsAction;
 use Xgrz\InPost\ApiRequests\CostCenter;
+use Xgrz\InPost\ApiRequests\DeleteDispatchOrder;
+use Xgrz\InPost\ApiRequests\DispatchOrderList;
 use Xgrz\InPost\ApiRequests\Label;
 use Xgrz\InPost\ApiRequests\Organization;
 use Xgrz\InPost\ApiRequests\Points;
@@ -12,8 +15,11 @@ use Xgrz\InPost\ApiRequests\SendingMethods;
 use Xgrz\InPost\ApiRequests\Services;
 use Xgrz\InPost\ApiRequests\Statuses;
 use Xgrz\InPost\ApiRequests\Tracking;
+use Xgrz\InPost\DTOs\DispatchOrder;
 use Xgrz\InPost\DTOs\Point;
 use Xgrz\InPost\Enums\InPostParcelLocker;
+use Xgrz\InPost\Exceptions\ShipXConfigurationException;
+use Xgrz\InPost\Exceptions\ShipXException;
 use Xgrz\InPost\Exceptions\ShipXShipmentNotFoundException;
 
 class InPost
@@ -118,9 +124,9 @@ class InPost
 
     public static function pointInfo(?string $pointId): ?array
     {
-        if (!$pointId) return NULL;
+        if (! $pointId) return NULL;
         $point = (new Points())->get(['name' => $pointId])['items'][0] ?? NULL;
-        if (!$point) return null;
+        if (! $point) return NULL;
         return [
             'name' => $point['name'],
             'image' => $point['image_url'],
@@ -128,9 +134,38 @@ class InPost
             'is247' => $point['opening_hours'] === '24/7',
             'street' => $point['address']['line1'],
             'city' => $point['address']['line2'],
-            'isLocker' => !in_array('pop', $point['type']) && !in_array('pok', $point['type']),
+            'isLocker' => ! in_array('pop', $point['type']) && ! in_array('pok', $point['type']),
         ];
     }
 
+    public static function rebuildTracking(string $trackingNumber): void
+    {
+        RebuildShipmentTrackingEventsAction::make($trackingNumber);
+    }
+
+    public static function dispatchOrder(): DispatchOrder
+    {
+        return new DispatchOrder();
+    }
+
+    /**
+     * @throws ShipXException
+     * @throws ConnectionException
+     * @throws ShipXConfigurationException
+     */
+    public static function deleteDispatchOrder(string $dispatchOrderId)
+    {
+        return (new DeleteDispatchOrder())->delete($dispatchOrderId);
+    }
+
+    /**
+     * @throws ShipXException
+     * @throws ShipXConfigurationException
+     * @throws ConnectionException
+     */
+    public static function dispatchOrderList(): array
+    {
+        return (new DispatchOrderList())->get();
+    }
 
 }

@@ -33,6 +33,9 @@
     </source>
 
     <php>
+        <env name="INPOST_API_URL" value="https://sandbox-api-shipx-pl.easypack24.net"/>
+        <env name="INPOST_API_TOKEN" value="INPOST-TOKEN"/>
+        <env name="INPOST_API_ORGANIZATION" value="1916"/>
         <env name="APP_ENV" value="testing"/>
         <env name="CACHE_DRIVER" value="array"/>
         <env name="QUEUE_CONNECTION" value="sync"/>

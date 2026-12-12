@@ -138,5 +138,17 @@ abstract class BaseShipXCall
             ->json();
     }
 
+    /**
+     * @throws ShipXException
+     * @throws ShipXConfigurationException
+     * @throws ConnectionException
+     */
+    protected function deleteCall()
+    {
+        return $this
+            ->baseCall()
+            ->delete($this->getFullEndpoint())
+            ->json();
+    }
 
 }

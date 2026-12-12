@@ -3,3 +3,4 @@
 /.idea/
 /.junie/
 /coverage/
+phpunit.xml

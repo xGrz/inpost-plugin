@@ -11,6 +11,7 @@
         <option value="$PROJECT_DIR$/tests/Webhook" />
         <option value="$PROJECT_DIR$/tests/Parcels" />
         <option value="$PROJECT_DIR$/tests/Facades" />
+        <option value="$PROJECT_DIR$/tests/Integration" />
       </list>
     </option>
   </component>

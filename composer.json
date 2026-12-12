@@ -43,6 +43,7 @@
     "larastan/larastan": "^2.0 || ^3.0 || ^4.0"
   },
   "scripts": {
+    "devtest": "phpunit -c phpunit.xml --testdox --colors",
     "qtest": "phpunit -c phpunit.xml.dist --testdox --colors",
     "qtestc": "phpunit -c phpunit.xml.dist --coverage-text",
     "phpstan": "vendor/bin/phpstan --configuration=phpstan.neon --memory-limit=2G",

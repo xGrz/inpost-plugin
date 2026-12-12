@@ -17,9 +17,13 @@ abstract class InPostTestCase extends TestCase
 
     public function getEnvironmentSetUp($app): void
     {
-        $app['config']->set('inpost.organization', '1916');
-        $app['config']->set('inpost.token', 'INPOST-TOKEN');
-        $app['config']->set('inpost.url', 'https://sandbox-api-shipx-pl.easypack24.net');
+        // @phpstan-ignore larastan.noEnvCallsOutsideOfConfig
+        $app['config']->set('inpost.organization', env('INPOST_API_ORGANIZATION'));
+        // @phpstan-ignore larastan.noEnvCallsOutsideOfConfig
+        $app['config']->set('inpost.token', env('INPOST_API_TOKEN'));
+        // @phpstan-ignore larastan.noEnvCallsOutsideOfConfig
+        $app['config']->set('inpost.url', env('INPOST_API_URL'));
+
         $app['config']->set('inpost.widget', 'WIDGET-TOKEN');
         $app['config']->set('inpost.minimum_insurance_value', 500);
         $app['config']->set('inpost.synchronize_points_chunk_size', 500);
@@ -104,6 +108,15 @@ abstract class InPostTestCase extends TestCase
         return json_decode(file_get_contents(__DIR__ . '/JsonRequests/' . $fileName), true);
     }
 
+    public function fakeDispatchOrderListResponse(): array
+    {
+        return ['*' => Http::response(self::fromFile('DispatchOrderListResponse.json'))];
+    }
+
+    public function fakeCreateDispatchOrderResponse(): array
+    {
+        return ['*' => Http::response(self::fromFile('CreateDispatchOrderResponse.json'))];
+    }
 
     protected function fromFile(string $file): array
     {
