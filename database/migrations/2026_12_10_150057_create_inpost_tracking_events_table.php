@@ -9,7 +9,7 @@ return new class extends Migration {
     {
         Schema::create('inpost_tracking_events', function(Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('tracking_number');
+            $table->string('tracking_number', 50);
             $table->string('status')->nullable();
             $table->timestamp('event_date')->nullable();
             $table->timestamps();
