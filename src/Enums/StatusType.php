@@ -46,6 +46,8 @@ enum StatusType: string
     case UNDELIVERED_UNKNOWN_RECEIVER = 'undelivered_unknown_receiver';
     case UNDELIVERED_WRONG_ADDRESS = 'undelivered_wrong_address';
 
+    case UNKNOWN = 'unknown';
+
     public function isDelivered(): bool
     {
         return $this === self::DELIVERED;
@@ -61,7 +63,7 @@ enum StatusType: string
         };
     }
 
-    private function getEventType(): string
+    public function eventType(): string
     {
         return match ($this) {
             self::DELIVERED,
@@ -95,8 +97,13 @@ enum StatusType: string
         };
     }
 
-    public static function eventType(string $status): string
+    public function getLabel(): string
     {
-        return StatusType::tryFrom(str($status)->lower()->toString())?->getEventType() ?? 'info';
+        return __('inpost::status.' . $this->value);
+    }
+
+    public static function fromStatus(string $status): StatusType
+    {
+        return StatusType::tryFrom(str($status)->lower()->toString()) ?? StatusType::UNKNOWN;
     }
 }

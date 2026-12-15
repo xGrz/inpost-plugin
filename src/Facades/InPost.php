@@ -171,7 +171,11 @@ class InPost
 
     public static function statusType(string $statusCode): string
     {
-        return StatusType::eventType($statusCode);
+        return StatusType::fromStatus($statusCode)->eventType();
     }
 
+    public static function status(string $statusCode): StatusType
+    {
+        return StatusType::fromStatus($statusCode);
+    }
 }
