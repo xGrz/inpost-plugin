@@ -93,6 +93,7 @@ enum StatusType: string
             self::READY_TO_PICKUP_FROM_POK,
             self::READY_TO_PICKUP_FROM_POK_REGISTERED => 'warning',
 
+            self::CONFIRMED => 'gray',
             default => 'info',
         };
     }
