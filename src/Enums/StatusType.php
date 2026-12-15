@@ -51,6 +51,16 @@ enum StatusType: string
         return $this === self::DELIVERED;
     }
 
+    public function isSent(): bool
+    {
+        return match ($this) {
+            self::TAKEN_BY_COURIER,
+            self::COLLECTED_FROM_SENDER,
+            self::TAKEN_BY_COURIER_FROM_POK => true,
+            default => false,
+        };
+    }
+
     private function getEventType(): string
     {
         return match ($this) {
