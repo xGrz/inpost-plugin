@@ -46,6 +46,11 @@ enum StatusType: string
     case UNDELIVERED_UNKNOWN_RECEIVER = 'undelivered_unknown_receiver';
     case UNDELIVERED_WRONG_ADDRESS = 'undelivered_wrong_address';
 
+    public function isDelivered(): bool
+    {
+        return $this === self::DELIVERED;
+    }
+
     private function getEventType(): string
     {
         return match ($this) {

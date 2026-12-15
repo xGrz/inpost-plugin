@@ -169,7 +169,7 @@ class InPost
         return (new DispatchOrderList())->get();
     }
 
-    public function statusType(string $statusCode): string
+    public static function statusType(string $statusCode): string
     {
         return StatusType::eventType($statusCode);
     }
