@@ -41,4 +41,5 @@ return [
     'undelivered_lack_of_access_letterbox' => 'Niedoręczona – brak dostępu do skrzynki pocztowej',
     'ready_to_pickup_from_pok' => 'Gotowa do odbioru w POK',
     'ready_to_pickup_from_pok_registered' => 'Przesyłka rejestrowana gotowa do odbioru w POK',
-    'undelivered_not_live_address' => 'Niedoręczona – odbiorca nie mieszka pod wskazanym adresem',];
+    'undelivered_not_live_address' => 'Niedoręczona – odbiorca nie mieszka pod wskazanym adresem',
+];

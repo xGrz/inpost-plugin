@@ -18,6 +18,7 @@ use Xgrz\InPost\ApiRequests\Tracking;
 use Xgrz\InPost\DTOs\DispatchOrder;
 use Xgrz\InPost\DTOs\Point;
 use Xgrz\InPost\Enums\InPostParcelLocker;
+use Xgrz\InPost\Enums\StatusType;
 use Xgrz\InPost\Exceptions\ShipXConfigurationException;
 use Xgrz\InPost\Exceptions\ShipXException;
 use Xgrz\InPost\Exceptions\ShipXShipmentNotFoundException;
@@ -166,6 +167,11 @@ class InPost
     public static function dispatchOrderList(): array
     {
         return (new DispatchOrderList())->get();
+    }
+
+    public function statusType(string $statusCode): string
+    {
+        return StatusType::eventType($statusCode);
     }
 
 }
