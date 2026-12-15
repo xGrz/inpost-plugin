@@ -17,7 +17,7 @@ class ShipXWebhookController
 
     public function consumeWebhook(WebhookRequest $request)
     {
-        Log::info('Webhook received', $request->webhookPayload());
+        Log::info('InPost: Webhook received', $request->webhookPayload());
         return match ($request->webhookEvent()) {
             'shipment_confirmed' => self::shipmentConfirmed($request->webhookPayload()),
             'shipment_status_changed' => self::statusChanged($request->webhookPayload()),
@@ -27,13 +27,13 @@ class ShipXWebhookController
 
     private static function unknownEvent(WebhookRequest $request)
     {
-        Log::emergency('Unknown inpost-webhook event: ' . $request->input('event', 'unknown'), $request->webhookPayload());
+        Log::emergency('InPost: Unknown webhook event: ' . $request->input('event', 'unknown'), $request->webhookPayload());
         return response('Unknown event', 400);
     }
 
     private static function shipmentConfirmed(array $webhookPayload)
     {
-        Log::info('Shipment confirmed', $webhookPayload);
+        Log::info('InPost: Shipment confirmed', $webhookPayload);
         $shipment = InPostShipmentNumber::find($webhookPayload['shipment_id']);
 
         if (! $shipment) {
