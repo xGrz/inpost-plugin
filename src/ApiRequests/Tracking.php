@@ -23,7 +23,7 @@ class Tracking extends BaseShipXCall
             ShipXShipmentNotFoundException::fromResponse($response);
         }
 
-        $response['tracking'] = collect($response['tracking_details'])
+        $response['tracking'] = collect($response['tracking_details'] ?? [])
             ->map(fn($event) => [
                 'datetime' => Carbon::parse($event['datetime']),
                 'status' => $event['status'],
