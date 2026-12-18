@@ -26,7 +26,7 @@ class CreateDispatchOrder extends BaseShipXCall
         if (array_key_exists('error', $inPostResponse)) {
             if (array_key_exists('details', $inPostResponse)) {
                 $message = collect($inPostResponse['details'])
-                    ->map(fn($message, $key) => $key . ':' . is_string($message) ? $message : join(',', $message))
+                    ->map(fn(string|array $message, $key) => $key . ':' . join(',', (array) $message))
                     ->dot()
                     ->implode(', ');
             } else {

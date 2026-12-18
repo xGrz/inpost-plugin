@@ -53,7 +53,7 @@ class DispatchOrder
 
     public function phone(string $phone): DispatchOrder
     {
-        $this->phone = $phone;
+        $this->phone = preg_replace('/\D/', '', $phone);
         return $this;
     }
 
