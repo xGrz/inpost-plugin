@@ -148,7 +148,7 @@ abstract class BaseShipXCall
         return $this
             ->baseCall()
             ->delete($this->getFullEndpoint())
-            ->json();
+            ->status();
     }
 
 }

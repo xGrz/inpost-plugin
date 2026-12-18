@@ -15,9 +15,9 @@ class DeleteDispatchOrder extends BaseShipXCall
      * @throws ShipXConfigurationException
      * @throws ConnectionException
      */
-    public function delete(string $dispatchOrderId)
+    public function delete(string $dispatchOrderId): bool
     {
         $this->setProp('dispatch_order_id', $dispatchOrderId);
-        return $this->deleteCall();
+        return $this->deleteCall() === 204;
     }
 }
